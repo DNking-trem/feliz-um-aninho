@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Bia 💌</title>
+<style>
+  body {
+    margin: 0;
+    overflow: hidden;
+    background-color: #a80032;
+    color: white;
+    font-family: 'Courier New', monospace;
+  }
+
+  .heart {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 16px;
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .love {
+    position: absolute;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    animation: float 6s linear infinite;
+  }
+
+  @keyframes float {
+    from {transform: translateY(0);}
+    to {transform: translateY(-20px);}
+  }
+
+  #message {
+    display: none;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80%;
+    max-width: 600px;
+    background-color: rgba(255,255,255,0.1);
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 0 20px rgba(255,255,255,0.3);
+    animation: fadeIn 2s ease forwards;
+  }
+
+  @keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+  }
+
+  .heart-rain {
+    position: fixed;
+    top: -10px;
+    color: #ffffff;
+    font-size: 22px;
+    animation: fall linear infinite;
+  }
+
+  @keyframes fall {
+    0% {transform: translateY(0);}
+    100% {transform: translateY(100vh);}
+  }
+
+  #title {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 24px;
+    animation: blink 2s infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% {opacity: 1;}
+    50% {opacity: 0.7;}
+  }
+
+  #clickBtn {
+    position: absolute;
+    top: 60%;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: white;
+    color: #a80032;
+    font-weight: bold;
+    border: none;
+    border-radius: 20px;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-size: 18px;
+    box-shadow: 0 0 15px rgba(255,255,255,0.3);
+  }
+
+</style>
+</head>
+<body>
+
+<audio id="bgMusic" autoplay loop>
+  <source src="SpotiDownloader.com - Iris - The Goo Goo Dolls.mp3" type="audio/mpeg">
+</audio>
+
+<div id="title">Para Bia 🤍</div>
+
+<div class="heart" id="heart">
+  <div id="clickBtn">CLIQUE AQUI</div>
+</div>
+
+<div id="message"></div>
+
+<script>
+const heart = document.getElementById('heart');
+const message = document.getElementById('message');
+const text = `Feliz 1 ano pra nós 🤍
+
+Desde que te conheci, há 5 anos, algo em mim já sabia que era você. Eu te quis desde aquele tempo, mas a vida, sábia como é, esperou o momento certo pra nos unir. E hoje eu entendo o porquê: a gente precisava crescer, evoluir, pra se reencontrar e viver esse amor da forma mais linda e verdadeira possível.
+
+Você foi o meu maior sonho realizado, o maior presente que Deus poderia me dar. Eu amo tudo em você — os cabelos vermelhos que me hipnotizam, os olhinhos que me prendem, o sorriso que me desmonta inteiro e o jeitinho que me deixa completamente encantado.
+
+Amar você não é difícil, é um privilégio. É leve, é sincero, é tudo o que eu sempre pedi. Que venham muitos e muitos anos de nós dois, porque eu amo amar você… e quero continuar fazendo isso por toda a vida 🤍
+
+Te amo, Bia 🤍`;
+
+const loveCount = 150;
+for (let i = 0; i < loveCount; i++) {
+  const love = document.createElement('div');
+  love.classList.add('love');
+  love.textContent = 'LOVE';
+  const angle = Math.random() * 2 * Math.PI;
+  const radius = 120 * Math.sqrt(Math.random());
+  love.style.left = 50 + radius * Math.cos(angle) + '%';
+  love.style.top = 50 + radius * Math.sin(angle) + '%';
+  heart.appendChild(love);
+}
+
+heart.addEventListener('click', () => {
+  heart.style.display = 'none';
+  createHeartRain();
+  setTimeout(showMessage, 4000);
+});
+
+function createHeartRain() {
+  const totalHearts = 400; // QUADRUPLICADO 💖
+  for (let i = 0; i < totalHearts; i++) {
+    const heart = document.createElement('div');
+    heart.classList.add('heart-rain');
+    heart.textContent = '🤍';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.animationDuration = (2 + Math.random() * 3) + 's';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+  }
+}
+
+function showMessage() {
+  message.style.display = 'block';
+  let i = 0;
+  function typeWriter() {
+    if (i < text.length) {
+      message.innerHTML += text.charAt(i);
+      i++;
+      setTimeout(typeWriter, 35);
+    }
+  }
+  typeWriter();
+}
+</script>
+</body>
+</html>
